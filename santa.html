@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$SANTA - Official Meme Coin</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crypto: {
+                            red: '#FF0033',
+                            green: '#00FF94', // Neon Green for crypto vibe
+                            dark: '#0B0E14',
+                            card: '#1A1F2B',
+                            gold: '#FFD700'
+                        }
+                    },
+                    fontFamily: {
+                        pixel: ['"Press Start 2P"', 'cursive'],
+                        body: ['"Poppins"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0E14;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Retro CRT Effect Overlay */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.1) 50%,
+                rgba(0,0,0,0.1)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .neon-text {
+            text-shadow: 0 0 5px #FF0033, 0 0 10px #FF0033, 0 0 20px #FF0033;
+        }
+        
+        .neon-border {
+            box-shadow: 0 0 10px #00FF94, inset 0 0 10px #00FF94;
+        }
+
+        .coin-flake {
+            position: fixed;
+            top: -50px;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #FF0033, #FFD700, #00FF94);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="font-body">
+
+    <div class="scanlines"></div>
+
+    <!-- Falling Coins Effect Script injected at bottom -->
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-crypto-dark/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl">🎅</span>
+                    <span class="font-pixel text-crypto-green text-sm md:text-lg">$SANTA</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="hover:text-crypto-green transition font-bold">ABOUT</a>
+                    <a href="#tokenomics" class="hover:text-crypto-green transition font-bold">TOKENOMICS</a>
+                    <a href="#roadmap" class="hover:text-crypto-green transition font-bold">ROADMAP</a>
+                </div>
+                <button class="bg-crypto-red hover:bg-red-700 text-white font-pixel text-xs px-6 py-3 rounded shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] hover:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
+                    CONNECT WALLET
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-red-900/20 via-crypto-dark to-crypto-dark"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 text-center">
+            <div class="inline-block mb-4 px-4 py-2 bg-white/10 rounded-full border border-crypto-green/30 backdrop-blur-sm">
+                <span class="text-crypto-green font-mono">🎄 PRESALE IS LIVE 🎄</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                SANTA CLAUS <br>
+                <span class="gradient-text">TO THE MOON</span> 🚀
+            </h1>
+            
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10">
+                Token meme natal pertama yang didukung oleh rusa kutub dan magic internet money. Jangan tunggu Santa datang, jadilah Santa untuk dompetmu sendiri!
+            </p>
+
+            <!-- Contract Address Box -->
+            <div class="max-w-xl mx-auto bg-crypto-card border border-white/10 rounded-xl p-2 flex items-center gap-2 mb-10 cursor-pointer group hover:border-crypto-green transition" onclick="copyContract()">
+                <div class="bg-crypto-dark p-2 rounded text-gray-500 font-mono text-sm truncate flex-1 text-center group-hover:text-crypto-green transition">
+                    CA: SoLaNaSanTaCLausToTheMooN2025XmasToken
+                </div>
+                <button class="bg-crypto-green text-crypto-dark p-2 rounded font-bold hover:bg-white transition">
+                    <i data-lucide="copy" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                <button class="w-full md:w-auto bg-crypto-green text-crypto-dark font-pixel text-sm px-8 py-4 rounded shadow-[4px_4px_0px_0px_#fff] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all">
+                    BUY ON RAYDIUM
+                </button>
+                <button class="w-full md:w-auto border-2 border-white text-white font-pixel text-sm px-8 py-4 rounded hover:bg-white hover:text-crypto-dark transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="send"></i> JOIN TELEGRAM
+                </button>
+            </div>
+
+            <!-- Floating Image -->
+            <div class="mt-16 animate-float relative">
+                <div class="absolute inset-0 bg-crypto-red blur-[100px] opacity-20 rounded-full"></div>
+                <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=SantaClaus&backgroundColor=b6e3f4" alt="Pixel Santa" class="w-48 h-48 md:w-64 md:h-64 mx-auto border-4 border-white rounded-full shadow-2xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="bg-crypto-green text-crypto-dark font-pixel text-xs py-3 overflow-hidden border-y-4 border-white">
+        <div class="whitespace-nowrap animate-[marquee_20s_linear_infinite] inline-block">
+            $SANTA TO THE MOON 🎅 NO RUG PULL 🎄 LIQUIDITY LOCKED 🔒 MERRY CRYPTO 🎅 BUY THE DIP 📉 HODL FOR PRESENTS 🎁 $SANTA TO THE MOON 🎅 NO RUG PULL 🎄 LIQUIDITY LOCKED 🔒
+        </div>
+    </div>
+
+    <!-- Tokenomics -->
+    <section id="tokenomics" class="py-20 bg-crypto-card relative">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="font-pixel text-2xl md:text-4xl text-center mb-16 text-crypto-red neon-text">TOKENOMICS</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <!-- Stat 1 -->
+                    <div class="bg-crypto-dark p-6 rounded-xl border border-white/10 hover:border-crypto-green transition transform hover:scale-105">
+                        <div class="flex justify-between items-end mb-2">
+                            <span class="text-gray-400 font-bold">TOTAL SUPPLY</span>
+                            <span class="text-2xl font-pixel text-crypto-gold">1 Milyar</span>
+                        </div>
+                        <div class="w-full bg-gray-800 h-2 rounded-full">
+                            <div class="bg-crypto-gold h-2 rounded-full w-full"></div>
+                        </div>
+                    </div>
+
+                    <!-- Stat 2 -->
+                    <div class="bg-crypto-dark p-6 rounded-xl border border-white/10 hover:border-crypto-red transition transform hover:scale-105">
+                        <div class="flex justify-between items-end mb-2">
+                            <span class="text-gray-400 font-bold">LIQUIDITY POOL (BURNED)</span>
+                            <span class="text-2xl font-pixel text-crypto-red">100%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 h-2 rounded-full">
+                            <div class="bg-crypto-red h-2 rounded-full w-full"></div>
+                        </div>
+                    </div>
+
+                    <!-- Stat 3 -->
+                    <div class="bg-crypto-dark p-6 rounded-xl border border-white/10 hover:border-crypto-green transition transform hover:scale-105">
+                        <div class="flex justify-between items-end mb-2">
+                            <span class="text-gray-400 font-bold">TAX (BUY/SELL)</span>
+                            <span class="text-2xl font-pixel text-crypto-green">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 h-2 rounded-full">
+                            <div class="bg-crypto-green h-2 rounded-full w-0"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative flex justify-center">
+                    <div class="absolute inset-0 bg-crypto-green blur-[60px] opacity-10"></div>
+                    <div class="text-center">
+                        <i data-lucide="pie-chart" class="w-48 h-48 text-white mx-auto animate-spin-slow"></i>
+                        <p class="mt-8 font-pixel text-xs text-crypto-green">NO TEAM TOKENS</p>
+                        <p class="mt-2 font-pixel text-xs text-crypto-red">PURE COMMUNITY</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap" class="py-20 px-4">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="font-pixel text-2xl md:text-4xl text-center mb-16 text-white">SANTA'S ROADMAP</h2>
+
+            <div class="space-y-8">
+                <!-- Phase 1 -->
+                <div class="flex flex-col md:flex-row gap-6 items-center">
+                    <div class="w-full md:w-1/3 text-center md:text-right">
+                        <h3 class="text-crypto-green font-pixel text-lg">FASE 1</h3>
+                        <p class="text-sm text-gray-400">Persiapan Kereta Luncur</p>
+                    </div>
+                    <div class="hidden md:block w-4 h-4 bg-crypto-red rounded-full shadow-[0_0_10px_#FF0033]"></div>
+                    <div class="w-full md:w-2/3 bg-crypto-card p-6 rounded-xl border-l-4 border-crypto-red">
+                        <ul class="space-y-2 list-disc list-inside text-gray-300">
+                            <li>Website Launch (Kamu di sini!)</li>
+                            <li>Community Building (Telegram/Twitter)</li>
+                            <li>Meme Contest</li>
+                            <li>Launch di Raydium</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="flex flex-col md:flex-row gap-6 items-center">
+                    <div class="w-full md:w-1/3 text-center md:text-right">
+                        <h3 class="text-crypto-gold font-pixel text-lg">FASE 2</h3>
+                        <p class="text-sm text-gray-400">Terbang ke Cerobong Asap</p>
+                    </div>
+                    <div class="hidden md:block w-4 h-4 bg-crypto-gold rounded-full shadow-[0_0_10px_#FFD700]"></div>
+                    <div class="w-full md:w-2/3 bg-crypto-card p-6 rounded-xl border-l-4 border-crypto-gold">
+                        <ul class="space-y-2 list-disc list-inside text-gray-300">
+                            <li>CoinGecko / CMC Listing</li>
+                            <li>1,000 Holders</li>
+                            <li>Partnership dengan Elf Influencers</li>
+                            <li>Trend #1 di Twitter</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="flex flex-col md:flex-row gap-6 items-center">
+                    <div class="w-full md:w-1/3 text-center md:text-right">
+                        <h3 class="text-crypto-red font-pixel text-lg">FASE 3</h3>
+                        <p class="text-sm text-gray-400">Hadiah Global</p>
+                    </div>
+                    <div class="hidden md:block w-4 h-4 bg-crypto-green rounded-full shadow-[0_0_10px_#00FF94]"></div>
+                    <div class="w-full md:w-2/3 bg-crypto-card p-6 rounded-xl border-l-4 border-crypto-green">
+                        <ul class="space-y-2 list-disc list-inside text-gray-300">
+                            <li>Tier 1 CEX Listing</li>
+                            <li>Santa NFT Collection</li>
+                            <li>Donasi Amal Natal</li>
+                            <li>$SANTA menjadi mata uang Kutub Utara</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buy Guide -->
+    <section class="py-20 bg-crypto-red text-white text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="font-pixel text-2xl mb-8">CARA BELI $SANTA</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-black/20 p-6 rounded-xl backdrop-blur">
+                    <div class="text-4xl mb-4">💼</div>
+                    <h3 class="font-bold mb-2">1. Buat Wallet</h3>
+                    <p class="text-sm opacity-80">Download Phantom atau Metamask.</p>
+                </div>
+                <div class="bg-black/20 p-6 rounded-xl backdrop-blur">
+                    <div class="text-4xl mb-4">💰</div>
+                    <h3 class="font-bold mb-2">2. Isi SOL</h3>
+                    <p class="text-sm opacity-80">Beli Solana dari exchange dan kirim ke walletmu.</p>
+                </div>
+                <div class="bg-black/20 p-6 rounded-xl backdrop-blur">
+                    <div class="text-4xl mb-4">🦄</div>
+                    <h3 class="font-bold mb-2">3. Swap</h3>
+                    <p class="text-sm opacity-80">Buka Raydium, paste contract address $SANTA, dan swap!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-crypto-dark border-t border-white/10 py-12 text-center">
+        <div class="flex justify-center gap-6 mb-8">
+            <a href="#" class="bg-white/10 p-3 rounded-full hover:bg-crypto-green hover:text-crypto-dark transition"><i data-lucide="twitter"></i></a>
+            <a href="#" class="bg-white/10 p-3 rounded-full hover:bg-blue-500 hover:text-white transition"><i data-lucide="send"></i></a>
+            <a href="#" class="bg-white/10 p-3 rounded-full hover:bg-crypto-red hover:text-white transition"><i data-lucide="instagram"></i></a>
+        </div>
+        <p class="font-pixel text-xs text-gray-500 mb-4">COPYRIGHT 2025 $SANTA COIN</p>
+        <p class="text-[10px] text-gray-600 max-w-2xl mx-auto px-4">
+            DISCLAIMER: $SANTA adalah meme coin untuk tujuan hiburan saja. Tidak ada nilai intrinsik atau ekspektasi keuntungan finansial. Kripto sangat fluktuatif. Jangan beli dengan uang makan siangmu.
+        </p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Copy Contract Address
+        function copyContract() {
+            const ca = "SoLaNaSanTaCLausToTheMooN2025XmasToken";
+            navigator.clipboard.writeText(ca);
+            alert("Contract Address Copied! LFG! 🚀");
+        }
+
+        // Falling Money/Snow Effect
+        function createCoin() {
+            const symbols = ['❄️', '💰', '🎅', '🚀', '$'];
+            const coin = document.createElement('div');
+            coin.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            coin.classList.add('coin-flake');
+            
+            coin.style.left = Math.random() * 100 + 'vw';
+            coin.style.animationDuration = Math.random() * 3 + 2 + 's';
+            coin.style.fontSize = Math.random() * 20 + 10 + 'px';
+            coin.style.color = Math.random() > 0.5 ? '#FFD700' : '#ffffff'; // Gold or White
+            
+            document.body.appendChild(coin);
+            
+            setTimeout(() => {
+                coin.remove();
+            }, 5000);
+        }
+
+        setInterval(createCoin, 300);
+    </script>
+</body>
+</html>
